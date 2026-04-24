@@ -211,13 +211,10 @@ static void handle_command(const char *line){
 	if(strcmp(cmd, "submit") == 0){
 		cmd_submit(rest);
 	}
-	else if(strcmp(cmd, "status-all") == 0){
-		// could be "status 3" or "status all" or "statusn all 60"
-		// already split on first space so cmd="STATUS" and rest="3""
-		int job_id = atoi(rest);
-		cmd_status(job_id);
-	}
-	else if(strcmp(cmd, "status-all") == 0){
+	else if(strcmp(cmd, "status") == 0){
+        cmd_status(atoi(rest));
+}
+else if(strcmp(cmd, "status-all") == 0){
 		int seconds = 0;
 		if(strlen(rest) > 0){
 			seconds = atoi(rest);
