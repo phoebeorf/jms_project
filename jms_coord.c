@@ -86,8 +86,6 @@ int main(int argc, char *argv[]){
 	if (mkfifo(JMS_IN, 0666) < 0 ) { perror("mkfifo jms_in"); exit(1);}
 	if (mkfifo(JMS_OUT, 0666) < 0 ) { perror("mkfifo jms_out"); exit(1);}
 
-	printf("[coord] Started. path=%s, jobs/pool=%d\n", output_path, jobs_per_pool);
-	printf("[coord] Waiting for commands on  %s...\n", JMS_IN);
 	fflush(stdout);
 
 	// Open jms_out for writting (non-blocking so we don't hang)
@@ -317,7 +315,6 @@ static void create_pool(void){
 	//open read end from pool (pool to coord)
 	pools[idx].fd_out = open(pools[idx].pipe_out, O_RDONLY | O_NONBLOCK);
 
-	printf("[coord] Created pool %d (pid=%d)\n", idx, pid);
 	fflush(stdout);
 
 }	
@@ -522,6 +519,5 @@ static void cmd_shutdown(void){
 	unlink(JMS_IN);
 	unlink(JMS_OUT);
 
-	printf("[coord] Shutdown complete.\n");
 	exit(0);
 }	

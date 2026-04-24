@@ -79,7 +79,6 @@ int main(int argc, char *argv[]){
 	fd_out = open(pipe_out, O_WRONLY);
 	if (fd_out < 0){ perror("open pipe_out"); exit(1);}
 
-	printf("[pool %d] Ready. max_jobs=%d\n", pool_idx, max_jobs);
 	fflush(stdout);
 
 	// Main read loop
@@ -111,7 +110,6 @@ int main(int argc, char *argv[]){
 				close(fd_in);
 				close(fd_out);
 
-				printf("[pool %d] Shutdown. finished=%d killed=%d\n", pool_idx, finished_jobs, jobs_killed);
 				exit(0);
 			}
 			else{
@@ -204,7 +202,6 @@ static void run_job(int job_id, const char *command){
 	snprintf(msg, sizeof(msg), "STARTED %d %d\n", job_id, (int)pid);
 	report_to_coord(msg);
 
-	printf("[pool %d] Started job %d pid=%d cmd=%s\n", pool_idx, job_id, (int)pid, command);
 	fflush(stdout);
 }
 
@@ -232,7 +229,6 @@ static void sigchld_handler(int sig){
 				char msg[128];
 				snprintf(msg, sizeof(msg), "FINISHED %d %d %d\n", pool_jobs[i].job_id, (int)pid, exit_code);
 				report_to_coord(msg);
-				printf("[pool %d] Finished job %d pid=%d exit=%d\n", pool_idx, pool_jobs[i].job_id, (int)pid, exit_code);
 				fflush(stdout);
 				break;
 			}
