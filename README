@@ -1,32 +1,8 @@
-Name: ΦΟΙΒΗ ΟΡΦΑΝΑΚΟΥ
-AM: 1115202000156
+# Job Management System
 
-=== Compilation ===
-make
+A multi-process job management system in C for Linux: a coordinator, worker pools
+and a command-line console communicating through named pipes (FIFOs).
 
-=== Execution ===
-Terminal 1: ./jms_coord -l ./output -n 2
-Terminal 2: ./jms_console -w jms_in -r jms_out
-
-=== Design ===
-jms_coord: Main coordinator process. Creates/manages pool processes
-via named pipes (jms_in, jms_out). Tracks all jobs and pools.
-
-jms_pool: Worker pool process, forked by jms_coord via fork/exec.
-Receives SUBMIT commands, forks job children, redirects stdout/stderr
-to outputs_jobid_pid_date_time/ directories, reports STARTED/FINISHED
-back to coordinator.
-
-jms_console: User interface. Reads commands from file or stdin,
-sends to coordinator via jms_in, prints responses from jms_out.
-
-jms_script.sh: Bash script for statistics on job output directories.
-Supports: list, size [n], purge.
-
-Communication protocol:
-- console->coord: plain text commands over jms_in/jms_out named pipes
-- coord->pool: SUBMIT/SHUTDOWN over pool_N_in named pipe
-- pool->coord: STARTED/FINISHED/REPORT over pool_N_out named pipe
-
-Signals: SIGCHLD for reaping children, SIGSTOP/SIGCONT for
-suspend/resume, SIGTERM for shutdown.
+- Process creation and execution with fork() and exec()
+- Job submission, execution tracking and signal handling
+- Job output captured through file redirection, with execution logs
